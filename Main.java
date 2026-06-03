@@ -1,4 +1,5 @@
 import BuilderPatteren.Student;
+import singletonDP.DoubleCheckSingleton;
 import singletonDP.SingleTon;
 
 import java.util.concurrent.Executor;
@@ -23,9 +24,21 @@ public class Main {
 //        System.out.println(st);
 
 //        ****************SingleTon Design Pattern**************
-        SingleTon instance1=SingleTon.getInstance();
-        SingleTon instance2=SingleTon.getInstance();
-        System.out.println(instance1==instance2);
+
+//        SingleTon instance1=SingleTon.getInstance();
+//        SingleTon instance2=SingleTon.getInstance();
+//        System.out.println(instance1==instance2);
+        ExecutorService es = Executors.newFixedThreadPool(20);
+
+        for(int i = 0; i < 20; i++) {
+            es.submit(() -> {
+                System.out.println(
+                        DoubleCheckSingleton.getInstance().hashCode()
+                );
+            });
+        }
+
+        es.shutdown();
     }
 
 }
